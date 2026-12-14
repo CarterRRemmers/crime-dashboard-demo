@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crime &amp; Calls for Service Dashboard | Port Calder Police Department (Demo)</title>
+  <meta name="description" content="Portfolio demo of a police department statistics dashboard: crimes, arrests, calls for service and traffic enforcement by month and year. All figures are fictitious.">
+  <link rel="icon" type="image/svg+xml" href="assets/badge.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the charts</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <img class="logo" src="assets/logo-white.svg" alt="City of Port Calder Police Department (fictional)">
+      <div class="header-text">
+        <h1>Crime &amp; Calls for Service Dashboard</h1>
+        <p class="data-badge" id="dataBadge">Loading data…</p>
+        <p class="demo-badge">Demo · fictitious data</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ===== Left panel: search + browse ===== -->
+    <aside class="sidebar" aria-label="Find a crime or call type">
+      <div class="panel">
+        <label class="panel-title" for="search">Search crimes &amp; call types</label>
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+          <input id="search" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="e.g. theft, DUI, accidents" aria-describedby="searchHint" aria-controls="searchResults">
+        </div>
+        <p class="hint" id="searchHint">Tick as many as you like (up to 8) to compare them.</p>
+
+        <div id="searchResults" class="search-results" hidden></div>
+
+        <div id="browse">
+          <div class="quick">
+            <h2 class="panel-subtitle">Popular</h2>
+            <div class="quick-list" id="quickPicks"></div>
+          </div>
+          <h2 class="panel-subtitle">Browse by category</h2>
+          <div id="browseTree" class="tree"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== Main content ===== -->
+    <main id="main" class="main" tabindex="-1">
+      <section class="card selection-card" aria-label="Selected items and view options">
+        <div class="selection-row">
+          <div class="chips" id="chips" aria-live="polite"></div>
+          <button type="button" class="link-btn" id="clearAll">Clear all</button>
+        </div>
+        <p class="limit-msg" id="limitMsg" role="status" hidden></p>
+
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Time period">
+            <button type="button" data-view="month" aria-pressed="true">By month</button>
+            <button type="button" data-view="year" aria-pressed="false">By year</button>
+          </div>
+          <label class="select-wrap" id="yearWrap">
+            <span>Year</span>
+            <select id="yearSelect"></select>
+          </label>
+          <div class="seg" role="group" aria-label="Chart type">
+            <button type="button" data-chart="line" aria-pressed="true">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15l5-6 4 3 7-8"/></svg>Line
+            </button>
+            <button type="button" data-chart="bar" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V9M10 17V4M16 17v-6"/></svg>Bar
+            </button>
+          </div>
+          <label class="check" id="combineWrap">
+            <input type="checkbox" id="combine">
+            <span>Combine into one total</span>
+          </label>
+        </div>
+        <p class="view-note" id="viewNote" role="status" hidden></p>
+      </section>
+
+      <section class="tiles" id="tiles" aria-label="Totals" aria-live="polite"></section>
+
+      <section class="card chart-card" aria-labelledby="chartTitle">
+        <div class="chart-head">
+          <div>
+            <h2 id="chartTitle">&nbsp;</h2>
+            <p class="chart-sub" id="chartSub"></p>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="chart-box" id="chartBox">
+          <div class="tooltip" id="tooltip" role="status" hidden></div>
+        </div>
+      </section>
+
+      <section class="card table-card" aria-labelledby="tableTitle">
+        <div class="table-head">
+          <h2 id="tableTitle">Data table</h2>
+          <button type="button" class="btn" id="downloadCsv">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg>
+            Download CSV
+          </button>
+        </div>
+        <div class="table-scroll" tabindex="0" aria-label="Data table, scrolls sideways">
+          <table id="dataTable"></table>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <img src="assets/badge.svg" alt="" class="seal">
+        <div id="footerText"></div>
+      </footer>
+    </main>
+  </div>
+
+  <noscript><p class="noscript">This dashboard needs JavaScript turned on.</p></noscript>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
