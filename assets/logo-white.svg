@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 60" role="img" aria-label="City of Port Calder Police Department">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 60" role="img" aria-label="City of Townville Police Department">
   <!-- Fictional department mark for the portfolio demo -->
   <path d="M26 4 L46 11 V28 C46 41 37.5 50.5 26 56 C14.5 50.5 6 41 6 28 V11 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
   <path d="M26 15 L29.1 24.6 H39.2 L31 30.5 L34.1 40.1 L26 34.2 L17.9 40.1 L21 30.5 L12.8 24.6 H22.9 Z" fill="#D89660"/>
   <text x="58" y="20" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.2">CITY OF</text>
-  <text x="57" y="40" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1">PORT CALDER</text>
+  <text x="57" y="40" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1">TOWNVILLE</text>
   <text x="58" y="54" fill="#fff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.6" opacity=".85">POLICE DEPARTMENT</text>
 </svg>

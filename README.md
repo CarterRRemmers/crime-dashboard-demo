@@ -2,7 +2,7 @@
 
 An interactive statistics dashboard for a police department. It shows crimes, arrests, calls for service, traffic enforcement and 911 center activity by month and by year.
 
-> **All data here is fictitious.** "Port Calder" is a made-up city, and every number was randomly generated. The demo has the same structure as a real production dashboard, which runs on non-public data.
+> **All data here is fictitious.** "Townville" is a made-up city, and every number was randomly generated. The demo has the same structure as a real production dashboard, which runs on non-public data.
 
 ## Features
 

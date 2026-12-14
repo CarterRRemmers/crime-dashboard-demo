@@ -871,7 +871,7 @@
     lines.push(esc("Source: fictitious demonstration data, not real crime statistics. Data through " + MONTHS_LONG[LATEST_MONTH - 1] + " " + LATEST_YEAR + "."));
     const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = el("a", { href: URL.createObjectURL(blob),
-      download: "PCPD demo " + (state.view === "month" ? "monthly " + state.year : "yearly") + " data.csv" });
+      download: "TPD demo " + (state.view === "month" ? "monthly " + state.year : "yearly") + " data.csv" });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
